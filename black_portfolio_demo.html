@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A minimal dark portfolio website demo." />
+  <title>Alex Morgan — Portfolio</title>
+  <style>
+    :root {
+      --bg: #080808;
+      --surface: #111111;
+      --surface-2: #171717;
+      --text: #f3f3f0;
+      --muted: #92928d;
+      --line: #282828;
+      --accent: #c7ff5e;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .nav {
+      height: 78px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 17px; font-weight: 750; letter-spacing: -.7px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 30px; color: #b7b7b1; font-size: 13px; }
+    .nav-links a:hover, .text-link:hover { color: var(--accent); }
+    .nav-cta {
+      border: 1px solid #454545; border-radius: 999px; padding: 9px 16px;
+      font-size: 12px; transition: .2s;
+    }
+    .nav-cta:hover { background: var(--accent); color: #080808; border-color: var(--accent); }
+    .hero { padding: 112px 0 105px; display: grid; grid-template-columns: 1.35fr .65fr; gap: 60px; align-items: end; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 2.2px; font-size: 10px; font-weight: 700; }
+    h1 { font-size: clamp(54px, 8vw, 98px); line-height: .99; letter-spacing: -6px; margin: 22px 0 26px; font-weight: 650; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .hero-copy { max-width: 520px; color: var(--muted); font-size: 16px; }
+    .hero-actions { display: flex; gap: 13px; margin-top: 32px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 19px; border-radius: 5px; font-size: 12px; font-weight: 700; transition: .2s; }
+    .btn-primary { background: var(--accent); color: #090909; }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px #c7ff5e22; }
+    .btn-secondary { border: 1px solid #3a3a3a; color: #deded8; }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-side { border-left: 1px solid var(--line); padding-left: 28px; padding-bottom: 7px; }
+    .availability { display: flex; align-items: center; gap: 9px; color: #c8c8c1; font-size: 12px; margin-bottom: 35px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px #c7ff5e88; }
+    .stat { padding: 15px 0; border-top: 1px solid var(--line); }
+    .stat strong { display: block; font-size: 27px; letter-spacing: -1px; }
+    .stat span { color: var(--muted); font-size: 11px; }
+    .section { padding: 78px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 34px; gap: 20px; }
+    h2 { font-size: clamp(32px, 4vw, 48px); letter-spacing: -2px; line-height: 1.1; margin: 10px 0 0; }
+    .section-note { color: var(--muted); font-size: 12px; max-width: 260px; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; transition: .25s; }
+    .project:hover { transform: translateY(-5px); border-color: #555; }
+    .project-art { height: 245px; padding: 24px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .art-one { background: radial-gradient(ellipse at 50% 45%, #353c2a 0, #171b13 35%, #101010 72%); }
+    .art-two { background: radial-gradient(ellipse at 50% 45%, #303744 0, #15191f 42%, #101010 75%); }
+    .art-three { background: radial-gradient(ellipse at 50% 45%, #3d2b25 0, #1d1512 42%, #101010 75%); }
+    .art-four { background: radial-gradient(ellipse at 50% 45%, #2c3030 0, #151818 42%, #101010 75%); }
+    .mock-window { width: 74%; min-height: 145px; background: #0c0c0c; border: 1px solid #5557; border-radius: 7px; padding: 12px; box-shadow: 0 18px 55px #0009; transform: rotate(-4deg); }
+    .mock-bar { display: flex; gap: 4px; border-bottom: 1px solid #292929; padding-bottom: 9px; }
+    .mock-bar i { width: 5px; height: 5px; background: #666; border-radius: 50%; }
+    .mock-content { padding: 15px 8px; }
+    .mock-line { height: 6px; width: 55%; background: #555; border-radius: 5px; margin: 8px 0; }
+    .mock-line.bright { width: 78%; height: 12px; background: var(--accent); }
+    .mock-blocks { display: flex; gap: 7px; margin-top: 15px; }
+    .mock-blocks i { height: 35px; flex: 1; background: #292929; border-radius: 3px; }
+    .orbit { width: 155px; height: 155px; border: 1px solid #a9b8ff88; border-radius: 50%; position: relative; box-shadow: 0 0 55px #a9b8ff22; }
+    .orbit:before, .orbit:after { content: ""; position: absolute; inset: 23px -18px; border: 1px solid #a9b8ff88; border-radius: 50%; transform: rotate(55deg); }
+    .orbit:after { transform: rotate(-55deg); }
+    .orbit-core { position: absolute; width: 38px; height: 38px; border-radius: 50%; background: #a9b8ff; top: 58px; left: 58px; box-shadow: 0 0 35px #a9b8ff; }
+    .poster { font-size: 42px; font-weight: 800; letter-spacing: -3px; line-height: .9; text-align: left; transform: rotate(-7deg); color: #f0d6c4; }
+    .poster span { color: #f07c4f; }
+    .grid-art { width: 180px; height: 140px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; transform: rotate(8deg); }
+    .grid-art i { background: #c7ff5e; opacity: .8; border-radius: 2px; }
+    .grid-art i:nth-child(3n) { opacity: .18; }
+    .project-info { padding: 20px 21px 22px; display: flex; justify-content: space-between; gap: 15px; align-items: start; }
+    .project-info h3 { font-size: 16px; margin: 0 0 5px; letter-spacing: -.3px; }
+    .project-info p { margin: 0; color: var(--muted); font-size: 11px; }
+    .arrow { color: var(--accent); font-size: 19px; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; }
+    .about-copy { color: #a7a7a0; font-size: 15px; max-width: 650px; }
+    .about-copy p { margin: 0 0 18px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 27px; }
+    .skill { padding: 8px 12px; border: 1px solid #303030; color: #c6c6bf; border-radius: 4px; font-size: 11px; }
+    .contact { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 48px; display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+    .contact h2 { max-width: 570px; }
+    .contact p { color: var(--muted); font-size: 13px; margin-bottom: 0; }
+    footer { padding: 27px 0; display: flex; justify-content: space-between; color: #777; font-size: 10px; }
+    .socials { display: flex; gap: 20px; }
+    .socials a:hover { color: var(--accent); }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 32px, var(--max)); }
+      .nav { height: 68px; }
+      .nav-links { display: none; }
+      .hero { padding: 80px 0 65px; grid-template-columns: 1fr; gap: 45px; }
+      h1 { letter-spacing: -3.5px; }
+      .hero-side { border-left: 0; border-top: 1px solid var(--line); padding: 22px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .availability { grid-column: 1 / -1; margin: 0 0 5px; }
+      .stat { padding-top: 12px; }
+      .stat strong { font-size: 23px; }
+      .section { padding: 58px 0; }
+      .section-head { align-items: start; flex-direction: column; }
+      .projects { grid-template-columns: 1fr; }
+      .project-art { height: 220px; }
+      .about-grid { grid-template-columns: 1fr; gap: 25px; }
+      .contact { padding: 30px 24px; align-items: start; flex-direction: column; }
+      footer { gap: 15px; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#top">AM<span>.</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="mailto:hello@example.com">LET'S TALK ↗</a>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">Independent designer & developer</div>
+        <h1>Building<br />digital <em>things.</em></h1>
+        <p class="hero-copy">Hey, I'm Alex — I turn complex ideas into clear, thoughtful digital experiences. I care about good design, clean code, and the little details that make a big difference.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">EXPLORE MY WORK <span>↘</span></a>
+          <a class="btn btn-secondary" href="#contact">GET IN TOUCH ↗</a>
+        </div>
+      </div>
+      <aside class="hero-side">
+        <div class="availability"><span class="dot"></span> Available for select projects</div>
+        <div class="stat"><strong>04+</strong><span>Years of experience</span></div>
+        <div class="stat"><strong>28</strong><span>Projects completed</span></div>
+        <div class="stat"><strong>12</strong><span>Happy collaborators</span></div>
+      </aside>
+    </section>
+
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Selected projects / 2023—26</div><h2>Featured work<span style="color:var(--accent)">.</span></h2></div>
+          <p class="section-note">A few things I've designed, built, and helped bring to life.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-art art-one">
+              <div class="mock-window"><div class="mock-bar"><i></i><i></i><i></i></div><div class="mock-content"><div class="mock-line bright"></div><div class="mock-line"></div><div class="mock-blocks"><i></i><i></i><i></i></div></div></div>
+            </div>
+            <div class="project-info"><div><h3>Northstar Finance</h3><p>Brand identity · Web design · 2026</p></div><span class="arrow">↗</span></div>
+          </article>
+          <article class="project">
+            <div class="project-art art-two"><div class="orbit"><div class="orbit-core"></div></div></div>
+            <div class="project-info"><div><h3>Orbit — Creative Studio</h3><p>Product design · Development · 2025</p></div><span class="arrow">↗</span></div>
+          </article>
+          <article class="project">
+            <div class="project-art art-three"><div class="poster">MAKE<br />IT <span>MATTER.</span></div></div>
+            <div class="project-info"><div><h3>Form / Objects</h3><p>Art direction · E-commerce · 2025</p></div><span class="arrow">↗</span></div>
+          </article>
+          <article class="project">
+            <div class="project-art art-four"><div class="grid-art"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="project-info"><div><h3>Mono Design System</h3><p>UI system · Front-end · 2024</p></div><span class="arrow">↗</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div><div class="eyebrow">A little about me</div><h2>Curious by<br />default<span style="color:var(--accent)">.</span></h2></div>
+        <div class="about-copy">
+          <p>I'm a multidisciplinary creative who enjoys working at the intersection of design and technology. My approach is simple: understand the problem, find the clearest solution, then give it a thoughtful visual voice.</p>
+          <p>From early concepts to polished products, I enjoy collaborating with ambitious people to make useful things feel effortless.</p>
+          <div class="eyebrow" style="margin-top:30px">Things I work with</div>
+          <div class="skills"><span class="skill">UI / UX Design</span><span class="skill">Web Development</span><span class="skill">Figma</span><span class="skill">HTML & CSS</span><span class="skill">JavaScript</span><span class="skill">Creative Direction</span><span class="skill">Prototyping</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div><div class="eyebrow">Have a project in mind?</div><h2>Let's make<br />something great.</h2><p>Have an idea, a question, or just want to say hello?</p></div>
+          <a class="btn btn-primary" href="mailto:hello@example.com">HELLO@EXAMPLE.COM ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Alex Morgan. Built with intention.</span>
+    <div class="socials"><a href="#">LinkedIn ↗</a><a href="#">GitHub ↗</a><a href="#">Instagram ↗</a></div>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
+</body>
+</html>
